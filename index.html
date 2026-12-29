@@ -93,6 +93,33 @@ section{padding:96px 22px}.wrap{max-width:1120px;margin:0 auto}
 .faqItem{border-top:1px solid #241e36;max-width:860px;margin:0 auto}
 .faqQ{width:100%;background:none;border:none;color:#fff;text-align:left;padding:22px 8px;font-size:19px;display:flex;justify-content:space-between;gap:16px}
 .faqA{display:none;padding:0 8px 24px;color:var(--muted);line-height:1.7;max-width:680px}.faqItem.open .faqA{display:block}
+
+/* healing + aftercare (kept quieter than THE WORK) */
+.minorsBox{max-width:860px;margin:26px auto 8px;border:1px solid rgba(182,255,46,.55);background:#0a0d05;padding:20px 22px;text-align:center;box-shadow:0 0 22px rgba(182,255,46,.12)}
+.minorsBox .smallcaps{color:var(--acid)}
+.minorsBox p{margin:10px 0 0;font-size:19px;line-height:1.55;color:#fff}
+.minorsBox p b{color:var(--acid)}
+.faqA{max-width:860px}
+.faqA p{margin:0 0 14px}
+.faqA .lead{color:#fff;font-size:18px}
+.healGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin:16px 0 6px}
+.healRow{display:flex;justify-content:space-between;gap:16px;padding:9px 2px;border-top:1px solid #241e36;font-size:15px}
+.healRow span:first-child{color:#e8e2f2}
+.healRow span:last-child{color:var(--acid);font-weight:600;text-align:right;max-width:52%}
+.faqNote{font-size:14px;color:#8f8a9e}
+.afterCols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:14px 0}
+.afterCols h3{font-family:Georgia,serif;font-size:17px;text-transform:uppercase;letter-spacing:.06em;color:#e8e2f2;margin:0 0 10px}
+.afterCols ul{margin:0;padding-left:18px}
+.afterCols li{margin:0 0 7px;font-size:15px}
+.prodGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:16px 0}
+.prodCard{border:1px solid #2a2438;background:#090811;padding:16px 18px}
+.prodCard .smallcaps{font-size:9px;color:#8f8a9e}
+.prodCard h3{font-family:Georgia,serif;font-size:20px;margin:8px 0 6px;text-transform:uppercase;color:#e8e2f2}
+.prodCard p{margin:0;font-size:13.5px;color:#8f8a9e;line-height:1.55}
+.noBox{border:1px solid rgba(255,46,166,.5);background:#12060d;padding:16px 18px;max-width:640px}
+.noBox p{margin:0;font-size:15px;color:#e8e2f2}
+.noBox b{color:var(--mag)}
+@media(max-width:640px){.healGrid,.afterCols,.prodGrid{grid-template-columns:1fr}.minorsBox p{font-size:17px}}
 footer{padding:70px 22px 110px;text-align:center;background:#030305;border-top:1px solid #1c182a}
 footer .big{font-family:Georgia,serif;font-size:clamp(34px,7vw,64px);letter-spacing:.12em}
 .bookBtn{position:fixed;right:18px;bottom:18px;z-index:55;background:#0a0714;color:#fff;border:1px solid var(--mag);padding:16px 22px;letter-spacing:.3em;font-size:12px;text-decoration:none;box-shadow:0 0 0 1px #000,0 0 28px rgba(255,46,166,.45);border-radius:2px}
@@ -187,7 +214,7 @@ footer .big{font-family:Georgia,serif;font-size:clamp(34px,7vw,64px);letter-spac
 <div class="dots" id="ruleDots"></div>
 </section>
 
-<section class="faq" id="faq"><h2>QUESTIONS</h2><div id="faqList"></div></section>
+<section class="faq" id="faq"><h2>QUESTIONS</h2><div class="minorsBox"><div class="smallcaps">18+ Only &mdash; No Exceptions</div><p><b>I do not book minors. I do not pierce minors.</b><br>No exceptions, no &lsquo;but my parent said yes.&rsquo;<br>Bring valid physical ID &mdash; the actual card, in your hand, not expired. No ID, no piercing.</p></div><div id="faqList"></div></section>
 
 <footer>
 <div class="big">ELEKTRA VICIOUS<br>BODY PIERCING</div>
@@ -295,11 +322,15 @@ showRule(); setInterval(function(){if(!document.hidden){rIdx=(rIdx+1)%rules.leng
 
 // FAQ
 var faqs=[
+ ["Do you pierce minors?","<p class='lead'>No. I do not book minors and I do not pierce minors. Period.</p><p>No exceptions, no &lsquo;but my parent said yes.&rsquo; No parental-consent workaround. 18+ only &mdash; bring ID.</p>"],
+ ["What ID do I need?","<p class='lead'>Bring valid physical ID. Not a photo of it. Not a screenshot. Not a picture on your phone.</p><p>The actual government ID card, in your hand, not expired. No physical valid ID means no piercing &mdash; the appointment does not proceed. Do not show up hoping I will make an exception. I won&rsquo;t.</p>"],
+ ["How long does it take to heal?","<p class='lead'>These are the Association of Professional Piercers (APP) suggested minimum healing times. Minimums. Bodies vary &mdash; yours may take longer, and that is normal.</p><div class='healGrid'><div class='healRow'><span>Earlobe</span><span>6&ndash;8 weeks or longer</span></div><div class='healRow'><span>Septum</span><span>6&ndash;8 weeks or longer</span></div><div class='healRow'><span>Tongue</span><span>6&ndash;8 weeks or longer</span></div><div class='healRow'><span>Lip / labret</span><span>2&ndash;3 months or longer</span></div><div class='healRow'><span>Nostril</span><span>3&ndash;4 months or longer</span></div><div class='healRow'><span>Dermal / surface anchor</span><span>3&ndash;4 months or longer</span></div><div class='healRow'><span>Ear cartilage &mdash; helix, tragus, conch, daith, rook, industrial</span><span>6&ndash;9 months or longer</span></div><div class='healRow'><span>Navel</span><span>6&ndash;9 months or longer</span></div><div class='healRow'><span>Nipple</span><span>6&ndash;9 months or longer (female) &middot; 3&ndash;4 months or longer (male)</span></div><div class='healRow'><span>Surface piercing</span><span>6&ndash;9 months or longer</span></div><div class='healRow'><span>Eyebrow</span><span>6&ndash;9 months or longer</span></div></div><p class='faqNote'>Eyebrow is my professional estimate &mdash; it is surface work, so I heal it on a surface timeline. That one is not from the APP chart; the rest are.</p><p>A piercing heals from the outside in. It can look healed long before it actually is &mdash; do not let a quiet week fool you into changing jewelry early. And come back to me during healing to downsize the post once the swelling settles. That is part of the job, not an upsell.</p>"],
+ ["How do I clean it? What is the aftercare?","<p class='lead'>Saline. That&rsquo;s it. That&rsquo;s the list.</p><p>Wash your hands first. Spray with sterile saline wound wash &mdash; 0.9% sodium chloride and water, nothing else on the label &mdash; while it heals. Dry it with clean disposable gauze. Leave the jewelry alone: no rotating, no twisting, no playing with it.</p><div class='afterCols'><div><h3>Normal while healing</h3><ul><li>Swelling and tenderness</li><li>Whitish-yellow crust around the jewelry</li><li>It looking fine, then acting up, then fine again</li></ul></div><div><h3>Keep off it</h3><ul><li>Alcohol, peroxide, antibacterial soap, iodine</li><li>Ointments, Bactine / BZK, tea tree oil, harsh products</li><li>Makeup and lotions on the piercing</li><li>Pools, lakes, hot tubs &mdash; do not submerge it</li><li>Over-cleaning. More is not better.</li><li>Homemade sea-salt mixes. Ever. The ratio is wrong and it is not sterile.</li></ul></div></div><p><b style='color:#fff'>See a doctor</b> for severe redness, swelling, or pain; thick green or yellow discharge that smells bad; red streaks; or fever. If you think it is infected, do <b style='color:#fff'>not</b> take the jewelry out &mdash; it needs to drain. Message me and see a doctor.</p>"],
+ ["What aftercare products do you trust?","<p class='lead'>Two names. Sterile 0.9% saline, nothing else.</p><div class='prodGrid'><div class='prodCard'><div class='smallcaps'>Trusted &middot; Sterile Saline</div><h3>Steri-Wash</h3><p>Sterile saline wound wash. 0.9% sodium chloride and water. That is the whole ingredient list, and that is the point.</p></div><div class='prodCard'><div class='smallcaps'>Trusted &middot; Sterile Saline</div><h3>NeilMed Piercing Aftercare</h3><p>Sterile saline spray made for piercings. 0.9% sodium chloride and water. Nothing extra riding along.</p></div></div><div class='noBox'><p><b>I do not recommend H2Ocean.</b> It adds lysozyme and sodium citrate &mdash; it is not plain sterile saline, and it fails the APP label test. If the label says more than 0.9% sodium chloride and water, it does not go on my work.</p></div>"],
  ["Does it hurt?","It's a needle through skin. It hurts for a second, then it's done. Breathing beats bracing."],
  ["What jewelry do you use?","Implant-grade titanium only. Threadless or internally threaded. No mystery metal, ever."],
  ["Do you use a piercing gun?","Never. Guns tear tissue and can't be sterilized. Needles only."],
- ["How do I clean it?","Sterile 0.9% sodium chloride spray, twice a day. Nothing else goes on it."],
- ["When can I change the jewelry?","After the swelling settles, we downsize the post. Don't swap it yourself early."]
+ ["When can I change the jewelry?","After the swelling settles, come back and we downsize the post. Don't swap it yourself early &mdash; a piercing heals outside-to-inside and looks done before it is."]
 ];
 var fl=document.getElementById('faqList');
 faqs.forEach(function(f,i){
