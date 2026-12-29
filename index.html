@@ -69,17 +69,17 @@ section{padding:96px 22px}.wrap{max-width:1120px;margin:0 auto}
 .outlineBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:14px 20px;border:1px solid var(--mag);color:#fff;text-decoration:none;letter-spacing:.24em;font-size:11px;text-transform:uppercase;background:transparent;min-height:48px}
 .outlineBtn:before,.outlineBtn:after{content:"";position:absolute;width:10px;height:10px;border-color:var(--acid);border-style:solid}.outlineBtn:before{left:-5px;top:-5px;border-width:2px 0 0 2px}.outlineBtn:after{right:-5px;bottom:-5px;border-width:0 2px 2px 0}
 /* carousel work */
-.workSec{background:#07060b}.workHead{display:flex;justify-content:space-between;align-items:end;max-width:1120px;margin:0 auto 26px}
-.workHead h2{font-family:Georgia,serif;font-size:52px;margin:0}
-.viewport{overflow:hidden;max-width:1120px;margin:0 auto}.track{display:flex;gap:16px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.card{flex:0 0 calc((100% - 32px)/3);height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border:1px solid #262036;background:#0c0a14}
+.workSec{background:radial-gradient(ellipse at 50% 0%,rgba(255,46,166,.16),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(182,255,46,.08),transparent 50%),#07060b;padding:120px 22px 110px;border-top:2px solid var(--mag);border-bottom:1px solid #2a2438;box-shadow:inset 0 0 90px rgba(255,46,166,.10)}.workHead{display:flex;justify-content:space-between;align-items:end;max-width:1240px;margin:0 auto 34px;gap:16px}.workHead .smallcaps{font-size:13px;letter-spacing:.45em;text-shadow:0 0 16px rgba(182,255,46,.65)}
+.workHead h2{font-family:Georgia,serif;font-size:clamp(64px,10vw,118px);line-height:.92;margin:10px 0 0;letter-spacing:.04em;color:#fff;text-shadow:0 0 34px rgba(255,46,166,.75),0 0 90px rgba(255,46,166,.4),4px 4px 0 rgba(182,255,46,.55)}
+.viewport{overflow:hidden;max-width:1240px;margin:0 auto}.track{display:flex;gap:18px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card{flex:0 0 calc((100% - 18px)/2.15);height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border:1px solid rgba(255,46,166,.45);background:#0c0a14;box-shadow:0 0 34px rgba(255,46,166,.18),0 24px 60px rgba(0,0,0,.65)}
 .card.black{background:#000}.card h3{font-family:Georgia,serif;font-size:28px;line-height:1.05;text-transform:uppercase}.card p{color:var(--muted)}
 .card.photo{padding:0;justify-content:flex-start;text-align:left;overflow:hidden;background:#000}
-.card.photo img{width:100%;height:330px;object-fit:cover;display:block}
+.card.photo img{width:100%;height:452px;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.05)}
 .card.photo .cap{width:100%;padding:16px 20px}
-.card.photo h3{font-size:21px;margin:0 0 6px}
+.card.photo h3{font-size:25px;margin:0 0 6px;text-shadow:0 0 18px rgba(255,46,166,.4)}
 .card.photo p{margin:0;font-size:14px;line-height:1.5}
-.chev{width:48px;height:48px;border:1px solid #333;background:#0a0912;color:#fff;font-size:22px}
+.chev{width:58px;height:58px;border:1px solid var(--mag);background:#0a0912;color:#fff;font-size:28px;box-shadow:0 0 22px rgba(255,46,166,.4)}.chev:hover{color:var(--acid);border-color:var(--acid)}
 /* hours */
 .hours{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;margin:0 auto}
 .hours h2{font-family:Georgia,serif;font-size:40px}.hours p{color:var(--muted);line-height:1.7;font-size:18px}
@@ -96,23 +96,23 @@ footer{padding:70px 22px 110px;text-align:center;background:#030305;border-top:1
 footer .big{font-family:Georgia,serif;font-size:clamp(34px,7vw,64px);letter-spacing:.12em}
 .bookBtn{position:fixed;right:18px;bottom:18px;z-index:55;background:#0a0714;color:#fff;border:1px solid var(--mag);padding:16px 22px;letter-spacing:.3em;font-size:12px;text-decoration:none;box-shadow:0 0 0 1px #000,0 0 28px rgba(255,46,166,.45);border-radius:2px}
 .bookBtn i{color:var(--acid);font-style:normal}
-@media(max-width:760px){.split{grid-template-columns:1fr}.art{height:340px}.darkPanel,.split.rev .darkPanel{margin:-36px 14px 0}.card{flex-basis:82%}.card.photo img{height:300px}.hours{grid-template-columns:1fr}section{padding:70px 18px}.edge{font-size:10px;padding:14px 6px}.heroMeta{bottom:96px;width:calc(100% - 32px)}.bookBtn{padding:12px 16px;bottom:14px;right:14px}.outlineBtn{white-space:normal;text-align:center;line-height:1.5}}
+@media(max-width:760px){.split{grid-template-columns:1fr}.art{height:340px}.darkPanel,.split.rev .darkPanel{margin:-36px 14px 0}.card{flex-basis:88%;height:520px}.card.photo img{height:392px}.hours{grid-template-columns:1fr}section{padding:70px 18px}.edge{font-size:10px;padding:14px 6px}.heroMeta{bottom:96px;width:calc(100% - 32px)}.bookBtn{padding:12px 16px;bottom:14px;right:14px}.outlineBtn{white-space:normal;text-align:center;line-height:1.5}}
 /* jewelry companies */
-.jewelrySec{background:#08070d}
-.jewelryHead{text-align:center;max-width:720px;margin:0 auto}
-.jewelryHead h2{font-family:Georgia,serif;font-size:clamp(38px,6vw,58px);line-height:1;margin:14px 0 16px;text-transform:uppercase}
-.jewelryHead h2 span{color:var(--mag);text-shadow:0 0 24px rgba(255,46,166,.45)}
-.jewelryHead p{color:var(--muted);font-size:18px;line-height:1.7;margin:0}
-.brandGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1120px;margin:38px auto 0}
-.brandCard{border:1px solid #262036;background:#000;overflow:hidden;transition:border-color .3s,box-shadow .3s}
-.brandCard:hover{border-color:var(--mag);box-shadow:0 0 28px rgba(255,46,166,.22)}
-.brandCard img{width:100%;height:400px;object-fit:contain;display:block;background:#000}
-.brandCap{padding:16px 20px;border-top:1px solid #262036;background:#0c0a14}
-.brandCap h3{font-family:Georgia,serif;font-size:21px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
-.brandCap h3 span{color:var(--acid)}
-.brandCap p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-@media(max-width:900px){.brandGrid{grid-template-columns:repeat(2,1fr)}.brandCard img{height:300px}}
-@media(max-width:560px){.brandGrid{gap:10px}.brandCard img{height:220px}.brandCap{padding:12px 14px}.brandCap h3{font-size:16px}.brandCap p{font-size:13px}}
+.jewelrySec{background:#060509;padding:58px 22px 64px}
+.jewelryHead{text-align:center;max-width:640px;margin:0 auto}.jewelryHead .smallcaps{font-size:10px;letter-spacing:.3em}
+.jewelryHead h2{font-family:Georgia,serif;font-size:clamp(25px,3.4vw,34px);line-height:1.1;margin:10px 0 12px;text-transform:uppercase;color:#cfc9dd;font-weight:600}
+.jewelryHead h2 span{color:#cfc9dd;text-shadow:none}
+.jewelryHead p{color:#8f8a9e;font-size:15px;line-height:1.65;margin:0}
+.brandGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:860px;margin:26px auto 0}
+.brandCard{border:1px solid #1d1929;background:#000;overflow:hidden;transition:border-color .3s}
+.brandCard:hover{border-color:#3a3350}
+.brandCard img{width:100%;height:215px;object-fit:contain;display:block;background:#000;filter:saturate(.55) brightness(.82)}
+.brandCap{padding:11px 14px;border-top:1px solid #1d1929;background:#090811}
+.brandCap h3{font-family:Georgia,serif;font-size:15px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em;color:#cfc9dd}
+.brandCap h3 span{color:#6f6a80}
+.brandCap p{margin:0;color:#8f8a9e;font-size:12.5px;line-height:1.45}
+@media(max-width:900px){.brandGrid{grid-template-columns:repeat(2,1fr)}.brandCard img{height:165px}}
+@media(max-width:560px){.brandGrid{gap:8px}.brandCard img{height:128px}.brandCap{padding:9px 11px}.brandCap h3{font-size:13px}.brandCap p{font-size:11.5px}.workSec{padding:84px 16px 76px}.jewelrySec{padding:48px 16px 52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -152,14 +152,14 @@ footer .big{font-family:Georgia,serif;font-size:clamp(34px,7vw,64px);letter-spac
 </div></section>
 
 <section class="workSec" id="work">
-<div class="workHead"><div><div class="smallcaps" style="color:var(--acid);text-align:left">Selected Work</div><h2>THE WORK</h2></div><div><button class="chev" id="workPrev" aria-label="Previous work">‹</button> <button class="chev" id="workNext" aria-label="Next work">›</button></div></div>
+<div class="workHead"><div><div class="smallcaps" style="color:var(--acid);text-align:left">★ My Work — 45 Pieces ★</div><h2>THE WORK</h2></div><div><button class="chev" id="workPrev" aria-label="Previous work">‹</button> <button class="chev" id="workNext" aria-label="Next work">›</button></div></div>
 <div class="viewport"><div class="track" id="workTrack"></div></div>
 </section>
 
 
 <section class="jewelrySec" id="jewelry-companies">
 <div class="jewelryHead">
-<div class="smallcaps" style="color:var(--acid)">The Companies I Use</div>
+<div class="smallcaps" style="color:#8f8a9e">The Companies I Use</div>
 <h2>Jewelry I <span>Trust</span></h2>
 <p>Implant-grade titanium and solid gold from APP-verified jewelers only. No mystery metal, no plated junk, nothing I wouldn&rsquo;t put in my own body. These are the companies behind the jewelry in my chair.</p>
 </div>
@@ -271,8 +271,8 @@ workItems.forEach(function(it){
  }
  track.appendChild(d);
 });
-var wIdx=0,maxW=workItems.length-3;
-function goWork(){ if(wIdx>maxW)wIdx=0; if(wIdx<0)wIdx=maxW; var card=track.children[0]; var w=card.offsetWidth+16; track.style.transform='translateX('+(-wIdx*w)+'px)'; }
+var wIdx=0,maxW=workItems.length-2;
+function goWork(){ if(wIdx>maxW)wIdx=0; if(wIdx<0)wIdx=maxW; var card=track.children[0]; var w=card.offsetWidth+18; track.style.transform='translateX('+(-wIdx*w)+'px)'; }
 document.getElementById('workNext').onclick=function(){wIdx++;goWork()};
 document.getElementById('workPrev').onclick=function(){wIdx--;goWork()};
 setInterval(function(){ if(!document.hidden){wIdx++;goWork()} },3800);
