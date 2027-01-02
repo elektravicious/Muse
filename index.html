@@ -343,6 +343,19 @@ footer .big{font-family:Georgia,serif;font-size:clamp(34px,7vw,64px);letter-spac
 .brandTrack .brandWord span{color:var(--acid);text-shadow:0 0 16px rgba(182,255,46,.85)}
 @media(max-width:760px){.brandTrack .brandWord{height:300px;font-size:26px}}
 </style>
+<style>
+/* Supplies I Trust compact cards (Jewelry unchanged) */
+#supplies .brandTrack>.brandCard{flex:0 0 calc((100% - 36px)/4.2);min-height:360px}
+#supplies .brandTrack .brandCard img{height:240px;object-fit:contain}
+#supplies .brandTrack .brandCap{padding:14px 16px 16px}
+#supplies .brandTrack .brandCap h3{font-size:17px;margin:0}
+@media(max-width:760px){
+#supplies .brandTrack>.brandCard{flex-basis:58%;min-height:340px}
+#supplies .brandTrack .brandCard img{height:210px}
+#supplies .brandTrack .brandCap{padding:12px 14px 14px}
+#supplies .brandTrack .brandCap h3{font-size:15px}
+}
+</style>
 </head>
 <body>
 <header><div class="logo">ELEKTRA <span>VICIOUS</span><small>BODY PIERCING</small></div><button class="menuBtn" id="menuOpen" aria-label="Open menu">☰</button></header>
