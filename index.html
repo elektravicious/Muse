@@ -50,12 +50,12 @@ header{position:fixed;inset:0 0 auto 0;height:80px;z-index:50;display:flex;align
 .closeBtn{margin-left:auto;background:none;border:none;color:#fff;font-size:28px}
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--glow1),var(--glow2) 62%,#050508)}
-.heroGlow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(168,85,247,.28),rgba(255,46,166,.12) 34%,transparent 68%)}
+.hero{--washA:168,85,247;--washB:255,46,166}.heroGlow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(var(--washA),.30),rgba(var(--washB),.14) 34%,transparent 68%);transition:background .6s ease}
 #foilCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:transparent}
 #foilCanvas.grabbing{cursor:grabbing}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.44;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72));}
-.edge{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:none;border:none;color:#fff;writing-mode:vertical-rl;letter-spacing:.42em;font-size:11px;padding:18px 10px;opacity:.9}
+.edge{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:none;border:none;color:#fff;writing-mode:vertical-rl;letter-spacing:.42em;font-size:11px;padding:22px 14px;min-width:52px;min-height:168px;opacity:.92;text-shadow:0 1px 12px #000}.edge:focus-visible{outline:2px solid var(--acid);outline-offset:-4px}.washMeta{margin-top:10px;color:#cfc9dd;font-size:11px;letter-spacing:.28em;text-transform:uppercase}.washMeta b{color:#fff;letter-spacing:.28em;font-size:11px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroGlow{transition:none}}
 .edge.left{left:6px;transform:translateY(-50%) rotate(180deg)}.edge.right{right:6px}
 .edge:hover{color:var(--acid)}
 .poster{position:absolute;inset:18% 8%;display:none;place-items:center;text-align:center;border:1px solid #333;background:linear-gradient(135deg,#1e232f,#941c52 55%,#1c0a34);font-family:"Courier New",monospace;text-transform:uppercase;padding:30px}
@@ -271,9 +271,9 @@ footer .big{font-family:Georgia,serif;font-size:clamp(34px,7vw,64px);letter-spac
 <canvas id="foilCanvas" aria-label="Interactive holographic foil stamped Piercings by Elektra Vicious — drag to pull, double tap to reset"></canvas>
 <div class="grain"></div><div class="vignette"></div>
 <div class="poster" id="poster"><div><div style="font-size:28px;line-height:1.4">Elektra Vicious</div><div>Body Piercing — Salem, VA</div><div style="color:#7cbc54;margin-top:16px">✦ Holo Foil ✦</div></div></div>
-<button class="edge left" id="prevWash">PREVIOUS</button>
-<button class="edge right" id="nextWash">NEXT</button>
-<div class="heroMeta"><b id="washName">Piercings by Elektra Vicious</b><div style="color:#aaa;font-size:12px;margin-top:8px;letter-spacing:.18em">EST. OFF THE RECORD — SALEM, VA</div></div>
+<button type="button" class="edge left" id="prevWash" aria-label="Previous hero color">PREVIOUS</button>
+<button type="button" class="edge right" id="nextWash" aria-label="Next hero color">NEXT</button>
+<div class="heroMeta"><b id="washName">Piercings by Elektra Vicious</b><div class="washMeta" aria-live="polite"><span id="washLabel">Magenta / Purple</span> &middot; <b id="washCount">1 / 32</b></div><div style="color:#aaa;font-size:12px;margin-top:8px;letter-spacing:.18em">EST. OFF THE RECORD — SALEM, VA</div></div>
 </div>
 
 <section class="intro">
@@ -718,11 +718,20 @@ faqs.forEach(function(f,i){
 // ===== HOLO FOIL CLOTH =====
 (function(){
 var canvas=document.getElementById('foilCanvas');
-var washes=[{name:'Piercings by Elektra Vicious',a:[1,0.18,0.65],b:[0.66,0.33,0.97]},{name:'Piercings by Elektra Vicious',a:[0.66,0.33,0.97],b:[0.71,1,0.18]},{name:'Piercings by Elektra Vicious',a:[0.71,1,0.18],b:[1,0.18,0.65]}];
+var washes=[{name:'Magenta / Purple',a:'#ff2ea6',b:'#a855f7',c:'#5b21b6'},{name:'Acid Green',a:'#b6ff2e',b:'#00e676',c:'#00796b'},{name:'Blood Red',a:'#ff1744',b:'#b71c1c',c:'#4a0000'},{name:'Royal Purple',a:'#7c4dff',b:'#4527a0',c:'#ff2ea6'},{name:'Teal',a:'#00e5cc',b:'#00838f',c:'#004d40'},{name:'Gold',a:'#ffd740',b:'#ff8f00',c:'#8d6e00'},{name:'Ice Blue',a:'#aee9ff',b:'#40c4ff',c:'#2962ff'},{name:'Hot Pink',a:'#ff4081',b:'#f50057',c:'#880e4f'},{name:'Violet',a:'#b388ff',b:'#7c4dff',c:'#311b92'},{name:'Emerald',a:'#00e676',b:'#00b248',c:'#004d40'},{name:'Crimson',a:'#ff5252',b:'#c62828',c:'#5f0000'},{name:'Ultraviolet',a:'#d500f9',b:'#651fff',c:'#12005e'},{name:'Cyan',a:'#18ffff',b:'#00b8d4',c:'#006064'},{name:'Lime',a:'#c6ff00',b:'#76ff03',c:'#33691e'},{name:'Orange Ember',a:'#ff9100',b:'#ff3d00',c:'#7f1d00'},{name:'Rose',a:'#ff8aab',b:'#ec407a',c:'#880e4f'},{name:'Sapphire',a:'#448aff',b:'#1565c0',c:'#0d1b6e'},{name:'Amethyst',a:'#ce93d8',b:'#8e24aa',c:'#4a148c'},{name:'Jade',a:'#69f0ae',b:'#00a676',c:'#004d40'},{name:'Scarlet',a:'#ff3d47',b:'#d50000',c:'#660000'},{name:'Indigo',a:'#536dfe',b:'#283593',c:'#12005e'},{name:'Turquoise',a:'#64ffda',b:'#00bfa5',c:'#00695c'},{name:'Fuchsia',a:'#ff00c8',b:'#aa00ff',c:'#4a0072'},{name:'Chartreuse',a:'#d4ff3f',b:'#9ccc00',c:'#4c7300'},{name:'Burgundy',a:'#c2185b',b:'#6a0f2b',c:'#2b000f'},{name:'Electric Blue',a:'#00e5ff',b:'#2979ff',c:'#1a237e'},{name:'Mint',a:'#a7ffeb',b:'#1de9b6',c:'#00897b'},{name:'Coral',a:'#ff8a65',b:'#ff5252',c:'#bf360c'},{name:'Lavender',a:'#d1c4e9',b:'#9575cd',c:'#512da8'},{name:'Peacock',a:'#00bfa5',b:'#2962ff',c:'#aa00ff'},{name:'Silver',a:'#ffffff',b:'#b0bec5',c:'#607d8b'},{name:'Oil Slick',a:'#ff00c8',b:'#00e5ff',c:'#b6ff2e'}];
 var washIdx=0;
-function setWash(){document.getElementById('washName').textContent=washes[washIdx].name; if(window.__setWash)window.__setWash(washIdx)}
-document.getElementById('nextWash').onclick=function(){washIdx=(washIdx+1)%3;setWash()};
-document.getElementById('prevWash').onclick=function(){washIdx=(washIdx+2)%3;setWash()};
+var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hexRgb(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
+function setWash(){var w=washes[washIdx],hero=document.getElementById('top');
+ document.getElementById('washLabel').textContent=w.name;
+ document.getElementById('washCount').textContent=(washIdx+1)+' / '+washes.length;
+ if(hero){hero.style.setProperty('--washA',hexRgb(w.b).join(','));hero.style.setProperty('--washB',hexRgb(w.a).join(','))}
+ var poster=document.getElementById('poster');if(poster)poster.style.background='linear-gradient(135deg,#1e232f,'+w.a+' 55%,'+w.c+')';
+ if(window.__setWash)window.__setWash(washIdx)}
+function stepWash(d){washIdx=(washIdx+d+washes.length)%washes.length;setWash()}
+document.getElementById('nextWash').onclick=function(){stepWash(1)};
+document.getElementById('prevWash').onclick=function(){stepWash(-1)};
+['prevWash','nextWash'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();stepWash(1)}else if(e.key==='ArrowLeft'){e.preventDefault();stepWash(-1)}})});
 
 function makeTexture(){
  var c=document.createElement('canvas');c.width=1024;c.height=640;var x=c.getContext('2d');
@@ -766,11 +775,14 @@ function idx(x,y){return y*W+x}
 for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(x<W-1)cons.push([idx(x,y),idx(x+1,y)]);if(y<H-1)cons.push([idx(x,y),idx(x,y+1)]);}
 var rest={};cons.forEach(function(c){var a=orig[c[0]],b=orig[c[1]];rest[c[0]+'-'+c[1]]=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)});
 
-var uniforms={map:{value:makeTexture()},time:{value:0},washA:{value:new THREE.Vector3(1,0.18,0.65)},washB:{value:new THREE.Vector3(0.66,0.33,0.97)}};
-window.__setWash=function(i){uniforms.washA.value.set(washes[i].a[0],washes[i].a[1],washes[i].a[2]);uniforms.washB.value.set(washes[i].b[0],washes[i].b[1],washes[i].b[2])};
+function vec(hex){var c=hexRgb(hex);return new THREE.Vector3(c[0]/255,c[1]/255,c[2]/255)}
+var uniforms={map:{value:makeTexture()},time:{value:0},washA:{value:vec(washes[0].a)},washB:{value:vec(washes[0].b)},washC:{value:vec(washes[0].c)}};
+var targetA=vec(washes[0].a),targetB=vec(washes[0].b),targetC=vec(washes[0].c);
+window.__setWash=function(i){targetA.copy(vec(washes[i].a));targetB.copy(vec(washes[i].b));targetC.copy(vec(washes[i].c));if(reducedMotion){uniforms.washA.value.copy(targetA);uniforms.washB.value.copy(targetB);uniforms.washC.value.copy(targetC);applyCam();renderer.render(scene,camera)}};
+setWash();
 var mat=new THREE.ShaderMaterial({uniforms:uniforms,transparent:true,side:THREE.DoubleSide,
 vertexShader:'varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
-fragmentShader:'uniform sampler2D map;uniform float time;uniform vec3 washA;uniform vec3 washB;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vec4 tex=texture2D(map,vUv);float fres=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.5);float band=sin((vUv.x*6.0+vUv.y*4.0+dot(vN,vV)*5.0+time*0.15)*3.14159);vec3 rainbow=mix(washA,washB,0.5+0.5*band);float thin=0.5+0.5*sin(dot(vN,vV)*18.0+vUv.x*20.0);vec3 col=tex.rgb+rainbow*(0.18+thin*0.22)+fres*rainbow*0.85;float glint=pow(max(dot(reflect(-normalize(vV),normalize(vN)),normalize(vV)),0.0),24.0);col+=glint*vec3(1.0);gl_FragColor=vec4(col,tex.a);}'});
+fragmentShader:'uniform sampler2D map;uniform float time;uniform vec3 washA;uniform vec3 washB;uniform vec3 washC;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vec4 tex=texture2D(map,vUv);float fres=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.5);float band=sin((vUv.x*6.0+vUv.y*4.0+dot(vN,vV)*5.0+time*0.15)*3.14159);float wt=0.5+0.5*band;vec3 rainbow=wt<0.5?mix(washA,washB,wt*2.0):mix(washB,washC,(wt-0.5)*2.0);float thin=0.5+0.5*sin(dot(vN,vV)*18.0+vUv.x*20.0);vec3 col=tex.rgb+rainbow*(0.18+thin*0.22)+fres*rainbow*0.85;float glint=pow(max(dot(reflect(-normalize(vV),normalize(vN)),normalize(vV)),0.0),24.0);col+=glint*vec3(1.0);gl_FragColor=vec4(col,tex.a);}'});
 var mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
 
 function resize(){var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
@@ -821,8 +833,8 @@ function step(time){
 }
 var lastFrame=performance.now(),acc=0,hidden=false;
 document.addEventListener('visibilitychange',function(){hidden=document.hidden});
-function loop(now){requestAnimationFrame(loop);if(hidden)return;var dt=now-lastFrame;lastFrame=now;acc+=dt;var steps=0;while(acc>=1000/60&&steps<3){step(now);acc-=1000/60;steps++}if(steps===3)acc=0;uniforms.time.value=now*0.001;applyCam();renderer.render(scene,camera)}
-requestAnimationFrame(loop);
+function loop(now){requestAnimationFrame(loop);if(hidden)return;var dt=now-lastFrame;lastFrame=now;acc+=dt;var steps=0;while(acc>=1000/60&&steps<3){step(now);acc-=1000/60;steps++}if(steps===3)acc=0;uniforms.washA.value.lerp(targetA,0.08);uniforms.washB.value.lerp(targetB,0.08);uniforms.washC.value.lerp(targetC,0.08);uniforms.time.value=now*0.001;applyCam();renderer.render(scene,camera)}
+if(reducedMotion){step(0);applyCam();renderer.render(scene,camera)}else{requestAnimationFrame(loop)}
 })();
 </script>
 
