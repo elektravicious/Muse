@@ -51,12 +51,13 @@ header{position:fixed;inset:0 0 auto 0;height:80px;z-index:50;display:flex;align
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--glow1),var(--glow2) 62%,#050508)}
 .hero{--washA:168,85,247;--washB:255,46,166}.heroGlow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(var(--washA),.30),rgba(var(--washB),.14) 34%,transparent 68%);transition:background .6s ease}
-#foilCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:transparent}
+#foilCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;background:transparent}
 #foilCanvas.grabbing{cursor:grabbing}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.44;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72));}
 .edge{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:none;border:none;color:#fff;writing-mode:vertical-rl;letter-spacing:.42em;font-size:11px;padding:22px 14px;min-width:52px;min-height:168px;opacity:.92;text-shadow:0 1px 12px #000}.edge:focus-visible{outline:2px solid var(--acid);outline-offset:-4px}.washMeta{margin-top:10px;color:#cfc9dd;font-size:11px;letter-spacing:.28em;text-transform:uppercase}.washMeta b{color:#fff;letter-spacing:.28em;font-size:11px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroGlow{transition:none}}
 .edge.left{left:6px;transform:translateY(-50%) rotate(180deg)}.edge.right{right:6px}
+@media(pointer:coarse),(max-width:820px){header{background:rgba(5,5,8,.94);backdrop-filter:none;-webkit-backdrop-filter:none}.grain{mix-blend-mode:normal;opacity:.14}.heroGlow{transition:none}.logo span{text-shadow:none}.bookBtn{box-shadow:0 0 0 1px #000}}
 .edge:hover{color:var(--acid)}
 .poster{position:absolute;inset:18% 8%;display:none;place-items:center;text-align:center;border:1px solid #333;background:linear-gradient(135deg,#1e232f,#941c52 55%,#1c0a34);font-family:"Courier New",monospace;text-transform:uppercase;padding:30px}
 .heroMeta{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);text-align:center;z-index:4;pointer-events:none}
@@ -721,6 +722,7 @@ var canvas=document.getElementById('foilCanvas');
 var washes=[{name:'Magenta / Purple',a:'#ff2ea6',b:'#a855f7',c:'#5b21b6'},{name:'Acid Green',a:'#b6ff2e',b:'#00e676',c:'#00796b'},{name:'Blood Red',a:'#ff1744',b:'#b71c1c',c:'#4a0000'},{name:'Royal Purple',a:'#7c4dff',b:'#4527a0',c:'#ff2ea6'},{name:'Teal',a:'#00e5cc',b:'#00838f',c:'#004d40'},{name:'Gold',a:'#ffd740',b:'#ff8f00',c:'#8d6e00'},{name:'Ice Blue',a:'#aee9ff',b:'#40c4ff',c:'#2962ff'},{name:'Hot Pink',a:'#ff4081',b:'#f50057',c:'#880e4f'},{name:'Violet',a:'#b388ff',b:'#7c4dff',c:'#311b92'},{name:'Emerald',a:'#00e676',b:'#00b248',c:'#004d40'},{name:'Crimson',a:'#ff5252',b:'#c62828',c:'#5f0000'},{name:'Ultraviolet',a:'#d500f9',b:'#651fff',c:'#12005e'},{name:'Cyan',a:'#18ffff',b:'#00b8d4',c:'#006064'},{name:'Lime',a:'#c6ff00',b:'#76ff03',c:'#33691e'},{name:'Orange Ember',a:'#ff9100',b:'#ff3d00',c:'#7f1d00'},{name:'Rose',a:'#ff8aab',b:'#ec407a',c:'#880e4f'},{name:'Sapphire',a:'#448aff',b:'#1565c0',c:'#0d1b6e'},{name:'Amethyst',a:'#ce93d8',b:'#8e24aa',c:'#4a148c'},{name:'Jade',a:'#69f0ae',b:'#00a676',c:'#004d40'},{name:'Scarlet',a:'#ff3d47',b:'#d50000',c:'#660000'},{name:'Indigo',a:'#536dfe',b:'#283593',c:'#12005e'},{name:'Turquoise',a:'#64ffda',b:'#00bfa5',c:'#00695c'},{name:'Fuchsia',a:'#ff00c8',b:'#aa00ff',c:'#4a0072'},{name:'Chartreuse',a:'#d4ff3f',b:'#9ccc00',c:'#4c7300'},{name:'Burgundy',a:'#c2185b',b:'#6a0f2b',c:'#2b000f'},{name:'Electric Blue',a:'#00e5ff',b:'#2979ff',c:'#1a237e'},{name:'Mint',a:'#a7ffeb',b:'#1de9b6',c:'#00897b'},{name:'Coral',a:'#ff8a65',b:'#ff5252',c:'#bf360c'},{name:'Lavender',a:'#d1c4e9',b:'#9575cd',c:'#512da8'},{name:'Peacock',a:'#00bfa5',b:'#2962ff',c:'#aa00ff'},{name:'Silver',a:'#ffffff',b:'#b0bec5',c:'#607d8b'},{name:'Oil Slick',a:'#ff00c8',b:'#00e5ff',c:'#b6ff2e'}];
 var washIdx=0;
 var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var isMobile=(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)||window.innerWidth<=820;
 function hexRgb(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
 function setWash(){var w=washes[washIdx],hero=document.getElementById('top');
  document.getElementById('washLabel').textContent=w.name;
@@ -752,15 +754,15 @@ function makeTexture(){
 }
 if(!window.WebGLRenderingContext || !window.THREE){document.getElementById('poster').style.display='grid';canvas.style.display='none';return;}
 var renderer;
-try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true})}catch(e){document.getElementById('poster').style.display='grid';return;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:!isMobile,stencil:false,powerPreference:'high-performance'})}catch(e){document.getElementById('poster').style.display='grid';return;}
+var pixelRatio=Math.min(window.devicePixelRatio||1,isMobile?1.5:2);renderer.setPixelRatio(pixelRatio);
 var scene=new THREE.Scene();
 var camera=new THREE.PerspectiveCamera(42,1,0.1,100);
 // camera orbit state: 32deg
 var sph={theta:0,phi:32*Math.PI/180,dist:5.2,tTheta:0,tPhi:32*Math.PI/180,tDist:5.2};
-function applyCam(){sph.theta+=(sph.tTheta-sph.theta)*0.084;sph.phi+=(sph.tPhi-sph.phi)*0.084;sph.dist+=(sph.tDist-sph.dist)*0.084;camera.position.set(sph.dist*Math.sin(sph.phi)*Math.sin(sph.theta),sph.dist*Math.cos(sph.phi),sph.dist*Math.sin(sph.phi)*Math.cos(sph.theta));camera.lookAt(0,0,0)}
+var camK=0.084;function applyCam(){sph.theta+=(sph.tTheta-sph.theta)*camK;sph.phi+=(sph.tPhi-sph.phi)*camK;sph.dist+=(sph.tDist-sph.dist)*camK;camera.position.set(sph.dist*Math.sin(sph.phi)*Math.sin(sph.theta),sph.dist*Math.cos(sph.phi),sph.dist*Math.sin(sph.phi)*Math.cos(sph.theta));camera.lookAt(0,0,0)}
 
-var W=42,H=42,N=W*H;
+var W=isMobile?30:42,H=W,N=W*H;
 var geo=new THREE.PlaneGeometry(3.6,2.3,W-1,H-1);
 var posAttr=geo.attributes.position;
 var particles=[],orig=[];
@@ -770,26 +772,32 @@ function drapeZ(x,y,t){
  return z;
 }
 for(var i=0;i<N;i++){var ox=posAttr.getX(i),oy=posAttr.getY(i),oz=drapeZ(ox,oy,0);particles.push({x:ox,y:oy,z:oz,px:ox,py:oy,pz:oz});orig.push({x:ox,y:oy,z:oz});posAttr.setXYZ(i,ox,oy,oz)}
-var cons=[];
 function idx(x,y){return y*W+x}
-for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(x<W-1)cons.push([idx(x,y),idx(x+1,y)]);if(y<H-1)cons.push([idx(x,y),idx(x,y+1)]);}
-var rest={};cons.forEach(function(c){var a=orig[c[0]],b=orig[c[1]];rest[c[0]+'-'+c[1]]=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)});
+var consA=[],consB=[];
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(x<W-1){consA.push(idx(x,y));consB.push(idx(x+1,y))}if(y<H-1){consA.push(idx(x,y));consB.push(idx(x,y+1))}}
+consA=new Int32Array(consA);consB=new Int32Array(consB);
+var rest=new Float32Array(consA.length);
+for(var ci0=0;ci0<consA.length;ci0++){var oa=orig[consA[ci0]],ob=orig[consB[ci0]];rest[ci0]=Math.hypot(oa.x-ob.x,oa.y-ob.y,oa.z-ob.z)}
+var phaseSin=new Float32Array(N),phaseCos=new Float32Array(N),phaseSin03=new Float32Array(N),phaseCos03=new Float32Array(N);
+for(var pi=0;pi<N;pi++){phaseSin[pi]=Math.sin(pi);phaseCos[pi]=Math.cos(pi);phaseSin03[pi]=Math.sin(pi*0.3);phaseCos03[pi]=Math.cos(pi*0.3)}
+var constraintPasses=isMobile?3:6,constraintStiffness=isMobile?0.34:0.22;
 
 function vec(hex){var c=hexRgb(hex);return new THREE.Vector3(c[0]/255,c[1]/255,c[2]/255)}
 var uniforms={map:{value:makeTexture()},time:{value:0},washA:{value:vec(washes[0].a)},washB:{value:vec(washes[0].b)},washC:{value:vec(washes[0].c)}};
 var targetA=vec(washes[0].a),targetB=vec(washes[0].b),targetC=vec(washes[0].c);
 window.__setWash=function(i){targetA.copy(vec(washes[i].a));targetB.copy(vec(washes[i].b));targetC.copy(vec(washes[i].c));if(reducedMotion){uniforms.washA.value.copy(targetA);uniforms.washB.value.copy(targetB);uniforms.washC.value.copy(targetC);applyCam();renderer.render(scene,camera)}};
 setWash();
-var mat=new THREE.ShaderMaterial({uniforms:uniforms,transparent:true,side:THREE.DoubleSide,
+var mat=new THREE.ShaderMaterial({uniforms:uniforms,transparent:true,side:THREE.DoubleSide,precision:isMobile?'mediump':'highp',
 vertexShader:'varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
-fragmentShader:'uniform sampler2D map;uniform float time;uniform vec3 washA;uniform vec3 washB;uniform vec3 washC;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vec4 tex=texture2D(map,vUv);float fres=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.5);float band=sin((vUv.x*6.0+vUv.y*4.0+dot(vN,vV)*5.0+time*0.15)*3.14159);float wt=0.5+0.5*band;vec3 rainbow=wt<0.5?mix(washA,washB,wt*2.0):mix(washB,washC,(wt-0.5)*2.0);float thin=0.5+0.5*sin(dot(vN,vV)*18.0+vUv.x*20.0);vec3 col=tex.rgb+rainbow*(0.18+thin*0.22)+fres*rainbow*0.85;float glint=pow(max(dot(reflect(-normalize(vV),normalize(vN)),normalize(vV)),0.0),24.0);col+=glint*vec3(1.0);gl_FragColor=vec4(col,tex.a);}'});
+fragmentShader:'uniform sampler2D map;uniform float time;uniform vec3 washA;uniform vec3 washB;uniform vec3 washC;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vec4 tex=texture2D(map,vUv);vec3 n=normalize(vN);vec3 v=normalize(vV);float ndv=dot(n,v);float fres=pow(1.0-abs(ndv),2.5);float band=sin((vUv.x*6.0+vUv.y*4.0+ndv*5.0+time*0.15)*3.14159);float wt=0.5+0.5*band;vec3 rainbow=wt<0.5?mix(washA,washB,wt*2.0):mix(washB,washC,(wt-0.5)*2.0);float thin=0.5+0.5*sin(ndv*18.0+vUv.x*20.0);vec3 col=tex.rgb+rainbow*(0.18+thin*0.22)+fres*rainbow*0.85;float glint=pow(max(2.0*ndv*ndv-1.0,0.0),24.0);col+=glint*vec3(1.0);gl_FragColor=vec4(col,tex.a);}'});
 var mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
 
-function resize(){var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-window.addEventListener('resize',resize);resize();
+var lastW=0,lastH=0,resizeQueued=false;
+function resize(){var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;if(w===lastW&&h===lastH)return;lastW=w;lastH=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(reducedMotion)renderOnce()}
+window.addEventListener('resize',function(){if(resizeQueued)return;resizeQueued=true;requestAnimationFrame(function(){resizeQueued=false;resize()})},{passive:true});resize();
 
 // interaction: grab vs orbit
-var ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),grab=null,grabPlane=new THREE.Plane(),grabPoint=new THREE.Vector3(),lastPtr=null,lastTime=0,vel={x:0,y:0,z:0},orbiting=false,prev={x:0,y:0};
+var ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),grab=null,grabPlane=new THREE.Plane(),grabPoint=new THREE.Vector3(),grabTarget=new THREE.Vector3(),lastPtr=null,lastTime=0,vel={x:0,y:0,z:0},orbiting=false,prev={x:0,y:0};
 var lastTap=0;
 function setPtr(e){var r=canvas.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1}
 canvas.addEventListener('pointerdown',function(e){
@@ -802,7 +810,7 @@ canvas.addEventListener('pointerdown',function(e){
  }else{orbiting=true;prev={x:e.clientX,y:e.clientY}}
 });
 canvas.addEventListener('pointermove',function(e){
- if(grab){setPtr(e);ray.setFromCamera(ptr,camera);var target=new THREE.Vector3();ray.ray.intersectPlane(grabPlane,target);if(target){var now=performance.now(),dt=Math.max(16,now-lastTime);vel={x:(target.x-lastPtr.x)/dt*16,y:(target.y-lastPtr.y)/dt*16,z:(target.z-lastPtr.z)/dt*16};grabPoint.copy(target);lastPtr.copy(target);lastTime=now;}}
+ if(grab){setPtr(e);ray.setFromCamera(ptr,camera);if(ray.ray.intersectPlane(grabPlane,grabTarget)){var now=performance.now(),dt=Math.max(16,now-lastTime);vel={x:(grabTarget.x-lastPtr.x)/dt*16,y:(grabTarget.y-lastPtr.y)/dt*16,z:(grabTarget.z-lastPtr.z)/dt*16};grabPoint.copy(grabTarget);lastPtr.copy(grabTarget);lastTime=now;}}
  else if(orbiting){var dx=e.clientX-prev.x,dy=e.clientY-prev.y;prev={x:e.clientX,y:e.clientY};sph.tTheta-=dx*0.005*0.30*3;sph.tPhi=Math.max(0.25,Math.min(1.35,sph.tPhi-dy*0.005*0.30*3));}
 });
 function release(){if(grab){ // flick: apply velocity to neighbourhood
@@ -818,23 +826,29 @@ canvas.addEventListener('dblclick',resetCloth);
 function step(time){
  // verlet
  var drift=0.00006, bob=Math.sin(time*0.0000897)*0.02; // ~70s bob period via slow sin (2pi/70000)
- for(var i=0;i<N;i++){var p=particles[i];var vx=(p.x-p.px)*0.972,vy=(p.y-p.py)*0.972,vz=(p.z-p.pz)*0.972;p.px=p.x;p.py=p.y;p.pz=p.z;p.x+=vx+Math.sin(time*0.001+i)*drift;p.y+=vy;p.z+=vz+Math.cos(time*0.0009+i*0.3)*drift*0.6;
+ var st=Math.sin(time*0.001),ct=Math.cos(time*0.001),st2=Math.sin(time*0.0009),ct2=Math.cos(time*0.0009);
+ for(var i=0;i<N;i++){var p=particles[i];var vx=(p.x-p.px)*0.972,vy=(p.y-p.py)*0.972,vz=(p.z-p.pz)*0.972;p.px=p.x;p.py=p.y;p.pz=p.z;p.x+=vx+(st*phaseCos[i]+ct*phaseSin[i])*drift;p.y+=vy;p.z+=vz+(ct2*phaseCos03[i]-st2*phaseSin03[i])*drift*0.6;
    // gentle pull to orig drape (soft settle, no gravity)
    p.x+=(orig[i].x-p.x)*0.006;p.y+=(orig[i].y-p.y)*0.006;p.z+=(orig[i].z+bob*0.3-p.z)*0.006;
    if(i<W){p.y=orig[i].y;p.x=orig[i].x;} // pin top row
  }
  // grab apply 5x5 gaussian lerp 0.31
  if(grab){var gx=grab.index%W,gy=Math.floor(grab.index/W);for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++){var x=gx+dx,y=gy+dy;if(x<0||y<0||x>=W||y>=H)continue;var wgt=Math.exp(-(dx*dx+dy*dy)/2.5);var p2=particles[idx(x,y)];p2.x+=(grabPoint.x-p2.x)*0.31*wgt;p2.y+=(grabPoint.y-p2.y)*0.31*wgt;p2.z+=(grabPoint.z-p2.z)*0.31*wgt;}}
- // constraints 6 passes stiffness 0.22
- for(var pass=0;pass<6;pass++){for(var ci=0;ci<cons.length;ci++){var a=particles[cons[ci][0]],b=particles[cons[ci][1]];var dx2=b.x-a.x,dy2=b.y-a.y,dz2=b.z-a.z;var d=Math.sqrt(dx2*dx2+dy2*dy2+dz2*dz2)||0.0001;var diff=(d-rest[cons[ci][0]+'-'+cons[ci][1]])/d*0.22; // half each
+ // constraints: 6 passes desktop, 3 stiffer passes mobile
+ for(var pass=0;pass<constraintPasses;pass++){for(var ci=0;ci<consA.length;ci++){var a=particles[consA[ci]],b=particles[consB[ci]];var dx2=b.x-a.x,dy2=b.y-a.y,dz2=b.z-a.z;var d=Math.sqrt(dx2*dx2+dy2*dy2+dz2*dz2)||0.0001;var diff=(d-rest[ci])/d*constraintStiffness; // half each
    var ox2=dx2*diff*0.5,oy2=dy2*diff*0.5,oz2=dz2*diff*0.5;a.x+=ox2;a.y+=oy2;a.z+=oz2;b.x-=ox2;b.y-=oy2;b.z-=oz2;}}
- for(var j=0;j<N;j++){posAttr.setXYZ(j,particles[j].x,particles[j].y,particles[j].z)}
+ var posArr=posAttr.array;for(var j=0;j<N;j++){posArr[j*3]=particles[j].x;posArr[j*3+1]=particles[j].y;posArr[j*3+2]=particles[j].z}
  posAttr.needsUpdate=true;geo.computeVertexNormals();
 }
-var lastFrame=performance.now(),acc=0,hidden=false;
-document.addEventListener('visibilitychange',function(){hidden=document.hidden});
-function loop(now){requestAnimationFrame(loop);if(hidden)return;var dt=now-lastFrame;lastFrame=now;acc+=dt;var steps=0;while(acc>=1000/60&&steps<3){step(now);acc-=1000/60;steps++}if(steps===3)acc=0;uniforms.washA.value.lerp(targetA,0.08);uniforms.washB.value.lerp(targetB,0.08);uniforms.washC.value.lerp(targetC,0.08);uniforms.time.value=now*0.001;applyCam();renderer.render(scene,camera)}
-if(reducedMotion){step(0);applyCam();renderer.render(scene,camera)}else{requestAnimationFrame(loop)}
+var lastFrame=0,acc=0,hidden=document.hidden,heroVisible=true,running=false,rafId=0,perfFrames=0,perfTime=0;
+function renderOnce(){applyCam();renderer.render(scene,camera)}
+function loop(now){rafId=0;if(hidden||!heroVisible||reducedMotion){running=false;return}rafId=requestAnimationFrame(loop);if(!lastFrame)lastFrame=now;var dt=now-lastFrame;lastFrame=now;if(dt>100)dt=100;acc+=dt;var maxSteps=isMobile?1:3,steps=0;while(acc>=1000/60&&steps<maxSteps){step(now);acc-=1000/60;steps++}if(steps===maxSteps)acc=0;camK=1-Math.pow(0.916,Math.min(dt,50)/16.667);if(uniforms.washA.value.distanceToSquared(targetA)>0.000001){var k=1-Math.pow(0.92,Math.min(dt,50)/16.667);uniforms.washA.value.lerp(targetA,k);uniforms.washB.value.lerp(targetB,k);uniforms.washC.value.lerp(targetC,k)}uniforms.time.value=now*0.001;renderOnce();
+ if(isMobile&&pixelRatio>1.01&&dt>0){perfFrames++;perfTime+=dt;if(perfFrames>=120){if(perfTime/perfFrames>22){pixelRatio=Math.max(1,pixelRatio-0.25);renderer.setPixelRatio(pixelRatio);lastW=0;lastH=0;resize()}perfFrames=0;perfTime=0}}}
+function startLoop(){if(running||reducedMotion||hidden||!heroVisible)return;running=true;lastFrame=0;acc=0;rafId=requestAnimationFrame(loop)}
+function stopLoop(){running=false;if(rafId)cancelAnimationFrame(rafId);rafId=0}
+document.addEventListener('visibilitychange',function(){hidden=document.hidden;if(hidden)stopLoop();else startLoop()});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;if(heroVisible)startLoop();else stopLoop()},{threshold:0.01}).observe(document.getElementById('top')||canvas)}
+if(reducedMotion){step(0);renderOnce()}else{startLoop()}
 })();
 </script>
 
